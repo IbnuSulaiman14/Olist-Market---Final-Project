@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+
+# Data mentah dari Kaggle tidak ikut di repo.
+*.zip
+*.csv
+
+# Database wajib dikumpulkan, tetapi di-commit SEKALI saat sudah stabil:
+# setiap versi baru menambah puluhan MB ke riwayat Git. Hapus baris ini saat itu.
+data/olist.db
+
+# Dokumen kerja tetap lokal. Yang ikut di repo hanya README.
+*.md
+!README.md

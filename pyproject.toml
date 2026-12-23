@@ -1,0 +1,35 @@
+[project]
+name = "olist-mcp-server"
+version = "0.1.0"
+description = "MCP server untuk data e-commerce Olist (Final Project Case A)"
+authors = [{name = "Ibnu"}, {name = "Bonny"}]
+readme = "README.md"
+requires-python = ">=3.11,<4"
+dependencies = [
+    "mcp (>=1.30,<2)"
+]
+
+[tool.poetry]
+packages = [{include = "olist_mcp_server", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pandas (>=3.1.2,<4.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "ipykernel (>=7.4.0,<8.0.0)"
+]
+agent = [
+    "langchain (>=1.7.1,<2.0.0)",
+    "langchain-mcp-adapters (>=0.3.2,<0.4.0)",
+    "langchain-openrouter (>=0.3.1,<0.4.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "langfuse (>=5.3.0,<6.0.0)"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "client"]
