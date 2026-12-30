@@ -17,7 +17,7 @@ Pengguna → Streamlit → Agent (LangChain) → MCP server (Docker, cloud) → 
 | Edge case input, hasil, data | Ibnu | Selesai di lokal, belum diuji di cloud |
 | Edge case keamanan, penanganan error, transport | Bonny | Belum |
 | Docker, deploy, keamanan | Bonny | Belum |
-| Agent LangChain | Ibnu | Alurnya teruji dengan model tiruan, belum dengan LLM sungguhan |
+| Agent LangChain | Ibnu | Selesai di lokal, teruji dengan LLM sungguhan, belum diuji ke URL cloud |
 | Streamlit | Bonny | Belum |
 
 Fitur tambahan (nice to have) yang sudah ada:
@@ -26,26 +26,31 @@ Fitur tambahan (nice to have) yang sudah ada:
 |---|---|---|
 | Output schema dan anotasi tool | Masing-masing | Selesai di tool Ibnu |
 | Pagination cursor di `search_products` | Ibnu | Selesai di lokal |
-| [Tool SQL khusus SELECT](#tool-sql) | Ibnu | Selesai di lokal, belum dicoba dengan LLM sungguhan |
-| [Langfuse di agent](#langfuse) | Ibnu | Teruji dengan penerima tiruan, belum dengan akun Langfuse |
+| [Tool SQL khusus SELECT](#tool-sql) | Ibnu | Selesai di lokal, teruji dengan LLM sungguhan |
+| [Langfuse di agent](#langfuse) | Ibnu | Selesai, teruji dengan akun Langfuse |
 | Uji otomatis lewat MCP client | Masing-masing | Selesai untuk bagian Ibnu, bisa diarahkan ke cloud |
 
 ## Menyiapkan database
 
-Butuh Python 3.11+, Poetry, dan file zip dataset Olist ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)). Zip tidak perlu diekstrak.
+Database `data/olist.db` (76 MB) sudah ikut di repo. Cukup pasang dependensi, lalu jalankan pengujian untuk memastikan semuanya utuh. Butuh Python 3.11+ dan Poetry.
 
 ```bash
 poetry install
-poetry run python scripts/build_database.py "path/ke/file-olist.zip"
-poetry run python scripts/check_data.py
 poetry run pytest
 ```
 
-Perintah kedua menjalankan preprocessing lalu membuat `data/olist.db` (76 MB), ketiga menulis hasil pemeriksaannya ke `docs/temuan-data.md`, keempat memastikan database utuh.
+**Membuat ulang dari data mentah (opsional).** Unduh zip dataset Olist dari [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), tidak perlu diekstrak, lalu:
+
+```bash
+poetry run python scripts/build_database.py "path/ke/file-olist.zip"
+poetry run python scripts/check_data.py
+```
+
+Perintah pertama menjalankan preprocessing lalu menimpa `data/olist.db`, kedua menulis hasil pemeriksaannya ke `docs/temuan-data.md`.
 
 ## Menjalankan server
 
-Butuh `data/olist.db` dari langkah di atas. Terminal pertama, biarkan menyala:
+Terminal pertama, biarkan menyala:
 
 ```bash
 poetry run python src/olist_mcp_server/mcp_server.py
@@ -86,6 +91,8 @@ Pilihan tool dan jawaban LLM diuji dengan sebelas pertanyaan yang jawabannya sud
 ```bash
 poetry run python scripts/check_agent.py
 ```
+
+Hasil 30 Desember 2026 di server lokal: 11 dari 11 lolos, tiga kali berturut-turut. Jawaban LLM bisa berubah, jadi ulangi setiap kali prompt, model, atau tool diganti.
 
 ## Dari data mentah ke database
 
@@ -301,7 +308,7 @@ Diuji di server lokal, 23 Desember 2026. Pengujian di URL cloud menyusul setelah
 ## Struktur folder
 
 ```
-data/olist.db                Database SQLite (hasil skrip)
+data/olist.db                Database SQLite, siap pakai
 docs/                        Hasil skrip pemeriksaan (tidak ikut di repo)
 notebooks/                   Analisis data mentah
 scripts/schema.sql           Definisi tabel dan relasinya
